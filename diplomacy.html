@@ -567,6 +567,154 @@ footer { flex-direction:row; align-items:center; flex-wrap:wrap; gap:3px 10px; p
   .system-kicker { margin-bottom:2px; }
   .choice-grid,.choice-grid.two { gap:5px; }
 }
+
+/* Keep the illustrated cover composition intact at any available landscape size. */
+.title-screen {
+  display:grid; place-items:center; background:#132838;
+}
+.title-screen::before, .title-screen::after { display:none; }
+.cover-layout {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:center;
+  width:min(100cqw,177.7778cqh); aspect-ratio:16 / 9;
+  container-type:size; container-name:cover;
+  background:linear-gradient(120deg,#152c40 4%,#23475c 53%,#92adb0 100%);
+}
+.cover-layout::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 4.1cqw,#c9e8ec0c 4.15cqw 4.25cqw),
+    repeating-linear-gradient(0deg,transparent 0 4.1cqw,#c9e8ec0c 4.15cqw 4.25cqw);
+  mask-image:linear-gradient(85deg,#000,transparent 85%);
+}
+.cover-layout::after {
+  content:""; position:absolute; z-index:4; inset:1.5cqw; pointer-events:none;
+  background:
+    linear-gradient(#ecd5a5,#ecd5a5) top left/2.4cqw 1px no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) top left/1px 2.4cqw no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) top right/2.4cqw 1px no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) top right/1px 2.4cqw no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) bottom left/2.4cqw 1px no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) bottom left/1px 2.4cqw no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) bottom right/2.4cqw 1px no-repeat,
+    linear-gradient(#ecd5a5,#ecd5a5) bottom right/1px 2.4cqw no-repeat;
+}
+.cover-layout .cover-copy { width:55%; margin:0 0 0 8%; padding:2cqw 0; }
+.cover-layout .cover-kicker { font-size:1.25cqw; margin:0 0 1.5cqw; }
+.cover-layout .cover-title { font-size:6.2cqw; }
+.cover-layout .cover-subtitle { font-size:3.1cqw; margin-top:.8cqw; }
+.cover-layout .cover-description { max-width:34cqw; font-size:1.52cqw; margin:1.85cqw 0 2.35cqw; line-height:1.8; }
+.cover-layout .cover-start { min-height:4.65cqw; min-width:18.65cqw; gap:2cqw; padding:1.1cqw 2.1cqw; font-size:1.45cqw; }
+.cover-layout .cover-player { width:48%; right:1%; bottom:5%; }
+.cover-layout .cover-fairy { width:27%; right:28%; top:5%; bottom:auto; }
+.cover-layout .cover-globe { width:66%; right:-8%; top:-13%; bottom:auto; }
+@container game (max-aspect-ratio: 1/1) {
+  .cover-layout { width:100%; height:100%; aspect-ratio:auto; align-items:flex-start; }
+  .cover-layout .cover-copy { width:86%; margin:0 7%; padding-top:8cqh; }
+  .cover-layout .cover-kicker { font-size:clamp(.72rem,3.25cqw,1rem); margin-bottom:2cqh; }
+  .cover-layout .cover-title { font-size:clamp(1.85rem,10cqw,4.4rem); }
+  .cover-layout .cover-subtitle { font-size:clamp(1.15rem,5.7cqw,2.5rem); margin-top:1cqh; }
+  .cover-layout .cover-description { max-width:100%; font-size:clamp(.8rem,3.8cqw,1.08rem); margin:2.5cqh 0; line-height:1.55; }
+  .cover-layout .cover-start { min-height:40px; min-width:0; gap:15px; padding:10px 18px; font-size:clamp(.8rem,3.8cqw,1rem); }
+  .cover-layout .cover-player { width:min(78%,53cqh); right:1%; bottom:3%; }
+  .cover-layout .cover-fairy { width:min(46%,31cqh); right:49%; top:auto; bottom:20%; }
+  .cover-layout .cover-globe { width:95%; right:-23%; top:auto; bottom:1%; }
+}
+
+/* A physical television, framed by the room and sitting above the dialogue. */
+.news-tv-area { display:none; }
+[data-scene="news"] .news-tv-area {
+  display:grid; place-items:center; position:absolute; z-index:1;
+  top:2.5%; left:3%; right:3%;
+  bottom:calc(3% + var(--dialogue-height,194px) + 6px);
+  container-type:size;
+}
+[data-scene="news"] .scene-background {
+  background:linear-gradient(145deg,#e0cbb0,#c3cabe 62%,#8d9a8c);
+}
+[data-scene="news"] .scene-window,
+[data-scene="news"] .scene-decoration,
+[data-scene="news"] .scene-background > .news-globe { display:none; }
+[data-scene="news"] .scene-table {
+  display:block; top:68%; height:32%; opacity:1;
+  background:linear-gradient(180deg,#947e65,#756454); border-top-color:#bfa78a;
+  transform:none;
+}
+.news-tv-set {
+  position:relative; width:min(88cqw,155cqh);
+  aspect-ratio:16 / 9; margin-bottom:7cqh;
+  border:clamp(5px,1.6cqh,12px) solid #262b2c;
+  border-bottom-width:clamp(12px,6cqh,30px);
+  border-radius:clamp(5px,2cqh,14px);
+  background:#212728;
+  box-shadow:0 0 0 1px #555c58,inset 0 0 0 1px #626966,0 7px 18px #343c3680;
+}
+.news-tv-set::before {
+  content:""; position:absolute; width:16%; height:4.5cqh;
+  left:42%; top:calc(100% + clamp(12px,6cqh,30px));
+  background:linear-gradient(90deg,#262b2c,#515654 50%,#262b2c);
+}
+.news-tv-set::after {
+  content:""; position:absolute; width:38%; height:1.5cqh; min-height:3px;
+  left:31%; top:calc(100% + clamp(12px,6cqh,30px) + 4.5cqh);
+  border-radius:5px; background:#282d2d;
+  box-shadow:0 3px 4px #3b403658;
+}
+.tv-led {
+  position:absolute; z-index:2; right:5%; top:calc(100% + clamp(5px,2.6cqh,13px));
+  width:4px; height:4px; background:#79be90; border-radius:50%;
+}
+.news-tv-screen {
+  position:absolute; inset:0; isolation:isolate; overflow:hidden; border-radius:2px;
+  background:radial-gradient(ellipse at 50% 28%,#658ca5,#35556d 56%,#183347);
+  container-type:size;
+}
+.news-tv-screen::before {
+  content:""; position:absolute; z-index:-1;
+  inset:11% 9% 26%; border:1px solid #a6d3e075;
+  background:repeating-linear-gradient(0deg,#a6ddf00b 0 1px,transparent 1px 12px);
+}
+.news-tv-screen::after {
+  content:""; position:absolute; z-index:2; inset:auto 0 17%; height:13%;
+  background:linear-gradient(180deg,#91b1bf 0 8%,#49687d 8%,#213e54 100%);
+  box-shadow:0 -1px 3px #172b3d55;
+}
+[data-scene="news"] .news-tv-screen .news-globe { width:43%; left:28.5%; top:0; opacity:.45; }
+[data-scene="news"] .news-tv-screen .character { inset:3% 7% 22%; z-index:1; align-items:flex-end; }
+[data-scene="news"] .news-tv-screen .sprite {
+  height:100%; width:auto; aspect-ratio:1; max-height:100%; max-width:100%; align-self:flex-end;
+  filter:drop-shadow(0 2px 3px #10243655);
+}
+[data-scene="news"] .news-tv-screen .character-placeholder { width:30cqh; height:30cqh; }
+[data-scene="news"] .news-tv-screen .character-placeholder span { font-size:16cqh; }
+.news-tv-screen .news-chrome { z-index:4; }
+.news-tv-screen .news-brand { top:3%; left:3%; padding:1.2cqh 2cqw 1.2cqh 0; font-size:clamp(7px,4.2cqh,15px); gap:4px; }
+.news-tv-screen .news-brand span { padding:1px 4px; }
+.news-tv-screen .news-live { top:3%; right:3%; font-size:clamp(6px,3.7cqh,12px); padding:1.5cqh 2cqw; gap:4px; }
+.news-tv-screen .news-live i { width:4px; height:4px; }
+.news-tv-screen .news-lower-third { left:2.5%; right:2.5%; bottom:3%; }
+.news-tv-screen .news-topic { min-height:0; font-size:clamp(7px,4.8cqh,15px); line-height:1.2; gap:1.6cqw; padding-right:1.5cqw; }
+.news-tv-screen .news-topic strong { padding:1.7cqh 2cqw; }
+.news-tv-screen .news-ticker { font-size:clamp(6px,3.1cqh,10px); line-height:1.15; padding:1.3cqh 1.5cqw; gap:1.4cqw; }
+.news-tv-screen .news-ticker strong { padding-right:1.4cqw; }
+@container game (max-width:520px) {
+  .news-tv-set { width:min(96cqw,155cqh); }
+}
+@container game (max-height:350px) {
+  .news-tv-screen .news-ticker { display:none; }
+}
+
+/* Extend the original cover colours across the device without distorting the artwork. */
+.title-screen {
+  background:linear-gradient(120deg,#152c40 4%,#23475c 53%,#92adb0 100%);
+}
+.title-screen::before,.title-screen::after { display:block; }
+.title-screen::after { inset:clamp(8px,1.5cqw,18px); z-index:4; }
+.cover-layout { background:transparent; overflow:visible; }
+.cover-layout::before,.cover-layout::after { display:none; }
+[data-scene="news"] .news-tv-area { place-items:end center; }
+[data-scene="news"] .scene-table {
+  top:calc(100% - 3% - var(--dialogue-height,194px) - 8px);
+}
 </style>
   
   
@@ -600,12 +748,20 @@ footer { flex-direction:row; align-items:center; flex-wrap:wrap; gap:3px 10px; p
           <span id="character-letter"></span>
         </div>
       </div>
-      <div class="news-chrome" aria-label="가상 뉴스 방송">
-        <div class="news-brand"><span>국제</span> 뉴스</div>
-        <div class="news-live"><i></i> LIVE</div>
-        <div class="news-lower-third">
-          <div class="news-topic"><strong>속보</strong><span>미중 기술 경쟁 속 한국에 협력 제안</span></div>
-          <div class="news-ticker"><strong>국제 정세</strong><span>정상회의를 앞둔 한국 · 첨단기술 협력과 기존 교역 관계가 과제로 부상</span></div>
+      <div class="news-tv-area" id="news-tv-area">
+        <div class="news-tv-set">
+          <div class="news-tv-screen" id="news-tv-screen">
+            <div class="news-globe" aria-hidden="true"></div>
+            <div class="news-chrome" aria-label="가상 뉴스 방송">
+              <div class="news-brand"><span>국제</span> 뉴스</div>
+              <div class="news-live"><i></i> LIVE</div>
+              <div class="news-lower-third">
+                <div class="news-topic"><strong>속보</strong><span>미중 기술 경쟁 속 한국에 협력 제안</span></div>
+                <div class="news-ticker"><strong>국제 정세</strong><span>정상회의를 앞둔 한국 · 첨단기술 협력과 기존 교역 관계가 과제로 부상</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="tv-led" aria-hidden="true"></span>
         </div>
       </div>
       <div class="magic-effect" id="magic-effect" aria-hidden="true" hidden>
@@ -623,6 +779,7 @@ footer { flex-direction:row; align-items:center; flex-wrap:wrap; gap:3px 10px; p
       </div>
       <div class="epilogue-fade" id="epilogue-fade" aria-hidden="true" hidden></div>
       <section class="title-screen" id="title-screen" aria-labelledby="cover-title" hidden>
+        <div class="cover-layout">
         <div class="cover-globe" aria-hidden="true"></div>
         <div class="cover-sprite cover-fairy" id="cover-fairy" aria-hidden="true"></div>
         <div class="cover-sprite cover-player" id="cover-player" aria-hidden="true"></div>
@@ -631,6 +788,7 @@ footer { flex-direction:row; align-items:center; flex-wrap:wrap; gap:3px 10px; p
           <h1 class="cover-title" id="cover-title">외교 브리핑<span class="cover-subtitle">선택의 순간</span></h1>
           <p class="cover-description">직접 외교 전략을 선택하고 협상의 결과를 확인하세요.</p>
           <button class="cover-start" id="start-game" type="button">게임하러 가기 <span aria-hidden="true">▸</span></button>
+        </div>
         </div>
       </section>
       <div class="system-overlay" id="system-overlay" hidden>
@@ -1022,6 +1180,13 @@ function initializeSprite() {
 }
 function setCharacter(key) {
   currentCharacter = key || '';
+  const character = $('character');
+  const tvScreen = $('news-tv-screen');
+  if (key === 'anchor') {
+    if (character.parentElement !== tvScreen) tvScreen.appendChild(character);
+  } else if (character.parentElement !== stage) {
+    stage.insertBefore(character, $('news-tv-area'));
+  }
   const cell = window.characterArt?.[key];
   const placeholder = $('character-placeholder');
   if (key === 'playerHome' && window.homewearArt) {
