@@ -438,6 +438,135 @@ dialog::backdrop { background: #101d28b3; }
   .cover-globe { width:95%; right:-23%; top:auto; bottom:1%; }
 }
 @media(prefers-reduced-motion:reduce) { .title-screen { animation:none; } .cover-start { transition:none; } }
+
+/* The playable area always fits the available viewport, not a fixed pixel height. */
+html, body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
+body { min-height:0; }
+.game-shell {
+  width:min(1440px,calc(100% - clamp(12px,3.2vw,48px)));
+  height:100vh; height:100dvh; min-height:0;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  gap:clamp(4px,1vh,10px); margin:0 auto;
+  padding-top:max(4px,env(safe-area-inset-top));
+  padding-bottom:max(5px,env(safe-area-inset-bottom));
+}
+.game-header { min-height:0; padding:5px 0; gap:8px; }
+.game-header .tools { flex-wrap:nowrap; gap:5px; }
+.tools button { white-space:nowrap; padding:7px 10px; }
+.wordmark { white-space:nowrap; gap:6px; }
+.emblem { flex:none; }
+.visual-novel { width:100%; height:100%; min-height:0; aspect-ratio:auto; container-type:size; container-name:game; }
+footer { flex-direction:row; align-items:center; flex-wrap:wrap; gap:3px 10px; padding:1px 0; line-height:1.35; font-size:clamp(.64rem,1.1vw,.73rem); }
+.dialogue-wrap { --dialogue-bottom:3%; inset:auto 3% var(--dialogue-bottom); }
+.dialogue { min-height:clamp(86px,24cqh,156px); padding:clamp(9px,2.4cqh,19px) clamp(12px,2.2cqw,25px) clamp(7px,1.6cqh,12px); }
+.dialogue-main { min-height:clamp(60px,17cqh,122px); gap:clamp(6px,1.8cqh,14px); }
+.dialogue p, .dialogue.note p { font-size:clamp(.91rem,1.65cqw,1.15rem); line-height:1.65; }
+.sprite { width:min(100%,80cqh); height:auto; max-height:100%; align-self:flex-end; }
+[data-scene="news"] .sprite { width:min(100%,68cqh); }
+.news-lower-third { bottom:calc(3% + var(--dialogue-height,194px) + 3px); left:3%; right:3%; }
+.cover-player { width:min(48%,88cqh); }
+.cover-fairy { width:min(27%,47cqh); }
+.system-overlay { --panel-gutter:clamp(7px,2.5cqh,24px); padding:var(--panel-gutter); }
+.system-panel {
+  position:absolute; left:50%; top:50%;
+  width:min(calc(100% - 2 * var(--panel-gutter)),750px); max-height:none; min-height:0;
+  overflow:visible; transform:translate(-50%,-50%) scale(var(--panel-scale,1));
+  transform-origin:center; padding:clamp(16px,4cqh,38px) clamp(15px,4.7cqw,46px);
+}
+.system-panel h2 { font-size:clamp(1.28rem,3.5cqh,2.12rem); }
+.system-panel > * { flex-shrink:0; }
+.choice small { font-size:.84em; }
+.ending-nav { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.ending-nav .system-continue { min-width:0; margin:0; padding:9px 16px; }
+.ending-nav .system-continue:disabled { opacity:.45; cursor:default; }
+
+@media(max-width:540px) {
+  .game-shell { width:calc(100% - 12px); }
+  .game-header { padding:2px 0; }
+  .wordmark { font-size:.91rem; }
+  .emblem { width:24px; height:24px; }
+  .tools button { font-size:.73rem; padding:6px 8px; }
+  footer { justify-content:center; text-align:center; }
+  footer span:last-child { display:none; }
+  .cover-player { width:min(75%,330px,59cqh); }
+  .cover-fairy { width:min(43%,205px,35cqh); }
+}
+@media(max-width:770px) {
+  .sprite { width:min(100%,64cqh); align-self:center; }
+  [data-scene="news"] .sprite { width:min(100%,55cqh); }
+}
+@media(max-height:500px) {
+  .game-shell { gap:3px; padding-block:3px; }
+  .game-header { padding:2px 0; }
+  .emblem { width:24px; height:24px; }
+  .tools button { padding:5px 9px; font-size:.73rem; }
+  footer { font-size:.62rem; }
+  footer span:last-child { display:none; }
+}
+@media(max-height:340px) { footer { display:none; } }
+
+@container game (max-height:530px) {
+  .scene-bar { inset:9px 12px auto; }
+  .scene-location,.scene-progress { font-size:.73rem; padding:5px 8px; }
+  .scene-heading { top:46px; left:12px; font-size:.76rem; }
+  .speaker { min-height:27px; min-width:100px; padding:4px 12px; font-size:.85rem; }
+  .news-brand { top:9px; padding:4px 9px 4px 0; font-size:.82rem; }
+  .news-live { top:11px; padding:5px 8px; font-size:.65rem; }
+  .news-topic { min-height:25px; font-size:.78rem; gap:7px; }
+  .news-topic strong { padding:5px 7px; }
+  .news-ticker { padding:4px 7px; font-size:.64rem; }
+  .system-panel { padding:clamp(12px,3.5cqh,24px) clamp(12px,3.8cqw,34px); }
+  .system-kicker { margin-bottom:5px; font-size:.68rem; }
+  .system-panel h2 { margin:2px 0 10px; font-size:clamp(1.15rem,4cqh,1.8rem); }
+  .system-panel h2::after { margin-top:7px; }
+  .choice-layer:has(.strategy-notice) h2 { margin-bottom:6px; }
+  .strategy-notice { margin-bottom:8px; font-size:.76rem; line-height:1.4; }
+  .choice-grid,.choice-grid.two { gap:7px; }
+  .choice,.choice-grid.two .choice { min-height:43px; padding:8px 11px; gap:8px; font-size:.94rem; line-height:1.35; }
+  .choice strong { flex-basis:23px; width:23px; height:23px; margin:0 3px; font-size:.72rem; }
+  .consequence .selected-decision { margin-bottom:10px; padding:8px 10px; }
+  .consequence .impact-text { font-size:1rem; line-height:1.6; margin-bottom:8px; }
+  .system-continue { margin-top:4px; padding:8px 14px; }
+  .ending > p { margin-bottom:5px; font-size:.93rem; line-height:1.55; }
+  .ending ol { margin:5px 0 8px; gap:2px; }
+  .ending li { padding:6px 4px 6px 31px; font-size:.94rem; }
+  .ending li::before { top:7px; left:3px; width:20px; height:20px; }
+  .ending li p { font-size:.88rem; line-height:1.5; margin-top:4px; }
+}
+@container game (max-height:480px) and (min-width:560px) {
+  .choice-grid:not(.two) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .choice-grid:not(.two) .choice { min-height:60px; }
+  .title-screen { align-items:center; }
+  .cover-copy { width:55%; margin-left:8%; padding:5px 0; }
+  .cover-kicker { margin-bottom:8px; }
+  .cover-title { font-size:clamp(1.8rem,10cqh,4rem); }
+  .cover-subtitle { font-size:clamp(1.1rem,5.8cqh,2rem); margin-top:4px; }
+  .cover-description { margin:10px 0 11px; line-height:1.5; }
+  .cover-start { min-height:40px; min-width:170px; padding:8px 15px; }
+  .cover-player { width:min(48%,91cqh); right:1%; bottom:3%; }
+  .cover-fairy { width:min(27%,48cqh); right:28%; top:5%; bottom:auto; }
+}
+@container game (max-width:480px) and (max-height:550px) {
+  .cover-copy { padding:8% 0 0; }
+  .cover-kicker { margin-bottom:8px; }
+  .cover-title { font-size:clamp(1.95rem,8.5cqw,3rem); }
+  .cover-subtitle { margin-top:5px; }
+  .cover-description { margin:12px 0; line-height:1.55; }
+  .cover-start { min-height:42px; min-width:170px; padding:8px 16px; }
+  .cover-player { width:min(70%,53cqh); }
+  .cover-fairy { width:min(42%,30cqh); }
+}
+@container game (max-height:325px) {
+  .dialogue { min-height:64px; padding:6px 10px; }
+  .dialogue-main { min-height:46px; gap:3px; }
+  .dialogue p,.dialogue.note p { font-size:.86rem; line-height:1.45; }
+  .speaker { min-height:22px; padding:2px 8px; font-size:.75rem; }
+  .news-ticker { display:none; }
+  .system-panel { padding:10px 12px; }
+  .system-panel h2 { margin:0 0 5px; }
+  .system-kicker { margin-bottom:2px; }
+  .choice-grid,.choice-grid.two { gap:5px; }
+}
 </style>
   
   
@@ -839,6 +968,7 @@ const log = [];
 let frame = null, lineIndex = 0, typed = 0, typingTimer = null, sheet = '';
 let sheetReady = false, currentCharacter = '';
 let epilogueTimer = null;
+let endingView = null;
 
 const routeDescriptions = [
   '한미 안보·첨단기술 협력을 통해 안보와 기술 경쟁력 강화',
@@ -921,10 +1051,32 @@ function stopTyping() {
 function makeLine(text, speaker, kind = 'dialogue', art) {
   return { text, speaker, kind, art };
 }
+function availablePanelScale(panel) {
+  if (!panel || panel.hidden || !panel.offsetHeight || !panel.offsetWidth) return 1;
+  const gutter = parseFloat(getComputedStyle(systemOverlay).paddingTop) || 0;
+  return Math.min(1, Math.max(0.1, (systemOverlay.clientHeight - 2 * gutter) / panel.offsetHeight),
+    Math.max(0.1, (systemOverlay.clientWidth - 2 * gutter) / panel.offsetWidth));
+}
+function fitSystemPanel() {
+  if (systemOverlay.hidden) return;
+  const panel = [choices, consequence, ending].find(item => !item.hidden);
+  if (!panel) return;
+  // A long result turns into readable pages on small screens instead of clipping or scrolling.
+  if (panel === ending && endingView && endingView.page === -1 && availablePanelScale(panel) < .97) {
+    endingView.page = 0;
+    renderEndingContent();
+  }
+  panel.style.setProperty('--panel-scale', availablePanelScale(panel));
+}
+function updateDialogueHeight() {
+  const wrap = document.querySelector('.dialogue-wrap');
+  if (!wrap.hidden) stage.style.setProperty('--dialogue-height', `${wrap.offsetHeight}px`);
+}
 function setSystemPanel(panel = null) {
   [choices, consequence, ending].forEach(item => item.hidden = item !== panel);
   systemOverlay.hidden = !panel;
   document.querySelector('.dialogue-wrap').inert = !!panel;
+  if (panel) fitSystemPanel();
 }
 function showFrame(data) {
   cancelEpilogueTimer();
@@ -1131,6 +1283,71 @@ function showScene(route, history) {
     }),
   });
 }
+function renderEndingContent() {
+  const { title, summary, history, page } = endingView;
+  const pages = [...(summary ? [{summary}] : []), ...history.map((decision, index) => ({decision,index}))];
+  const paged = page >= 0;
+  ending.replaceChildren();
+  const label = document.createElement('div');
+  label.className = 'system-kicker';
+  label.textContent = '시스템 · 최종 협상 결과' + (paged ? ` ${page+1} / ${pages.length}` : '');
+  const h = document.createElement('h2');
+  h.id = 'ending-title';
+  h.textContent = title;
+  ending.append(label, h);
+  if (summary && (!paged || pages[page].summary)) {
+    const p = document.createElement('p');
+    p.textContent = summary;
+    ending.append(p);
+  }
+  const ledger = document.createElement('ol');
+  const selected = paged ? (pages[page].decision ? [pages[page].decision] : []) : history;
+  if (paged && pages[page].decision) ledger.style.counterReset = `step ${pages[page].index}`;
+  selected.forEach(decision => {
+    const item = document.createElement('li');
+    const heading = document.createElement('strong');
+    heading.textContent = decision.label;
+    const p = document.createElement('p');
+    p.textContent = decision.impact;
+    item.append(heading,p);
+    ledger.append(item);
+  });
+  if (selected.length) ending.append(ledger);
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'system-continue';
+  replay.textContent = '에필로그 보기 ▸';
+  replay.addEventListener('click',showEpilogue);
+  if (!paged) {
+    ending.append(replay);
+    return;
+  }
+  const nav = document.createElement('div');
+  nav.className = 'ending-nav';
+  const prev = document.createElement('button');
+  prev.type = 'button';
+  prev.className = 'system-continue';
+  prev.textContent = '◂ 이전';
+  prev.disabled = page === 0;
+  const move = direction => {
+    endingView.page = Math.max(0, Math.min(pages.length - 1, page + direction));
+    renderEndingContent();
+    fitSystemPanel();
+    ending.querySelector('button:last-child')?.focus({preventScroll:true});
+  };
+  prev.addEventListener('click', () => move(-1));
+  nav.append(prev);
+  if (page === pages.length - 1) nav.append(replay);
+  else {
+    const forward = document.createElement('button');
+    forward.type = 'button';
+    forward.className = 'system-continue';
+    forward.textContent = '다음 ▸';
+    forward.addEventListener('click', () => move(1));
+    nav.append(forward);
+  }
+  ending.append(nav);
+}
 function showEnding(route, history) {
   stopTyping();
   frame = null;
@@ -1141,37 +1358,10 @@ function showEnding(route, history) {
   $('progress').textContent = '최종 브리핑';
   const path = history.map(x => x.key).join('');
   const [title, summary] = route.endings[path] || route.endings['나머지 조합'];
-  ending.replaceChildren();
-  const label = document.createElement('div');
-  label.className = 'system-kicker';
-  label.textContent = '시스템 · 최종 협상 결과';
-  const h = document.createElement('h2');
-  h.id = 'ending-title';
-  h.textContent = title;
-  ending.append(label, h);
-  if (summary && route.endings[path]) {
-    const p = document.createElement('p');
-    p.textContent = summary;
-    ending.append(p);
-  }
-  const ledger = document.createElement('ol');
-  history.forEach(decision => {
-    const item = document.createElement('li');
-    const heading = document.createElement('strong');
-    heading.textContent = decision.label;
-    const p = document.createElement('p');
-    p.textContent = decision.impact;
-    item.append(heading,p);
-    ledger.append(item);
-  });
-  const replay = document.createElement('button');
-  replay.type = 'button';
-  replay.className = 'system-continue';
-  replay.textContent = '에필로그 보기 ▸';
-  replay.addEventListener('click',showEpilogue);
-  ending.append(ledger,replay);
+  endingView = {title, summary: route.endings[path] ? summary : '', history, page:-1};
+  renderEndingContent();
   setSystemPanel(ending);
-  replay.focus({preventScroll:true});
+  ending.querySelector('button:last-child')?.focus({preventScroll:true});
   reset.hidden = false;
 }
 function showEpilogue() {
@@ -1269,6 +1459,13 @@ $('history-dialog').addEventListener('click', event => {
 });
 showTitle();
 initializeSprite();
+if (typeof ResizeObserver === 'function') {
+  const viewportObserver = new ResizeObserver(() => { updateDialogueHeight(); fitSystemPanel(); });
+  viewportObserver.observe(stage);
+  viewportObserver.observe(document.querySelector('.dialogue-wrap'));
+}
+window.addEventListener('resize', () => { updateDialogueHeight(); fitSystemPanel(); });
+document.fonts?.ready.then(() => { updateDialogueHeight(); fitSystemPanel(); });
 
 </script>
 </body>
