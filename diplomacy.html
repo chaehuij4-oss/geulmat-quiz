@@ -300,6 +300,8 @@ dialog::backdrop { background: #101d28b3; }
 .choice strong span { transform:none; }
 .choice:hover strong { color:#fff; border-color:#f4ffff; }
 .choice small,.choice:hover small { color:#d4f2ff; }
+.strategy-notice { margin:0 auto 12px; max-width:100%; color:#e4f5fb; font-size:.82rem; line-height:1.5; text-align:center; word-break:keep-all; overflow-wrap:anywhere; }
+.choice-layer:has(.strategy-notice) h2 { margin-bottom:10px; }
 .consequence .selected-decision { color:#e4faff; border-left:2px solid #90e9ff; background:linear-gradient(90deg,#061f4e55,transparent); }
 .consequence .impact-text { color:#fff; }
 .system-continue { border:1px solid #acecff; color:#f3feff; background:linear-gradient(100deg,#075788,#0d79b3,#075788); box-shadow:0 0 9px #37c6ff4d; }
@@ -839,10 +841,10 @@ let sheetReady = false, currentCharacter = '';
 let epilogueTimer = null;
 
 const routeDescriptions = [
-  '안보와 첨단기술에 집중한다.',
-  '교역과 생산 관계를 우선한다.',
-  '분야마다 협력 조건을 따로 정한다.',
-  '여러 파트너와 관계를 넓힌다.',
+  '한미 안보·첨단기술 협력을 통해 안보와 기술 경쟁력 강화',
+  '중국과의 교역·생산 협력을 통해 수출과 공급망 안정 추구',
+  '분야별로 협력 조건을 조정해 안보와 경제적 이익의 균형 추구',
+  '다양한 국가와 협력해 특정 국가에 대한 의존도 완화',
 ];
 const sceneHeadings = {
   C: ['두 회담의 순서', '경계에 놓인 부품', '기준을 바꾸는 시점'],
@@ -1031,7 +1033,14 @@ function showChoices() {
     });
     grid.append(btn);
   });
-  choices.append(label, title, grid);
+  choices.append(label, title);
+  if (frame.notice) {
+    const notice = document.createElement('p');
+    notice.className = 'strategy-notice';
+    notice.textContent = frame.notice;
+    choices.append(notice);
+  }
+  choices.append(grid);
   setSystemPanel(choices);
   next.hidden = true;
   grid.firstElementChild?.focus({preventScroll:true});
@@ -1077,6 +1086,7 @@ function chooseRoute() {
   showFrame({
     speaker:'요정', character:'fairy', title:'첫 외교 전략',
     location:'대통령 집무실', progress:'전략 선택',
+    notice:'이 게임은 교육용 가상 시나리오이며, 협상과 결과는 실제 외교 상황을 예측한 것이 아닙니다.',
     lines:[
       makeLine('정상회의를 앞두고 첫 제안을 준비해야 해.', '요정'),
       makeLine('어떤 외교 전략으로 협상에 임할래?', '요정'),
@@ -1263,3 +1273,4 @@ initializeSprite();
 </script>
 </body>
 </html>
+
